@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adviento de Pingüino</title>
+<meta name="description" content="24 sorpresitas para Katherine">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, navideño, íntimo — una carta de amor con forma de juego
+   IDEA: llegar de noche a una casita con luces; adentro, regalos apilados bajo el árbol
+   PICTURE: puerta con guirnalda y bombillitos de colores; luego una montaña de 24 regalos envueltos
+   COLOUR and TYPE: verde pino, rojo arándano, rosado, dorado de luz; Caveat a mano + Fredoka
+   LAYOUT: puerta a pantalla completa → título, cuenta regresiva, pila de regalos, vales */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3ee,#0f241c);--ink:light-dark(#2a1d17,#f6eee4);--soft:light-dark(#6d5a4f,#c9bcae);
+--pine:#1f4d3a;--pine2:#2d6a4f;--red:#c22a40;--red2:#8e1c2d;--gold:#f2c14e;--pink:#f28da0;--pink2:#ffd3dc;
+--card:light-dark(#fff,#173327);--line:light-dark(#eadfd2,#2b4a3c);--k:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+
+/* ---------- ENTRADA ---------- */
+#entrada{position:fixed;inset:0;z-index:10;overflow:hidden;background:radial-gradient(90% 60% at 50% 35%,#24563f,#0d1f18 75%);transition:opacity .8s ease .9s;display:grid;place-items:center}
+#entrada.ida{opacity:0;pointer-events:none}
+.escena{position:relative;width:min(560px,100vw);height:min(100svh,900px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.titulo{text-align:center;color:#fff;margin-bottom:clamp(30px,5vh,50px);position:relative;z-index:2}
+.titulo h1{font-family:Caveat;font-size:clamp(40px,9vw,58px);line-height:1;margin:0;text-shadow:0 0 18px #f2c14e88}
+.titulo p{margin:6px 0 0;color:#ffe3b0}
+.casa{position:relative;width:min(300px,64vw);perspective:1400px}
+.marco{position:relative;aspect-ratio:3/5;border-radius:999px 999px 8px 8px;background:#e7d3b4;padding:5%;box-shadow:0 0 0 clamp(12px,3.4vw,18px) #1d4a35,0 0 0 calc(clamp(12px,3.4vw,18px) + 3px) #163a2a,0 30px 60px #000a}
+.adentro{position:absolute;inset:5%;border-radius:999px 999px 4px 4px;background:radial-gradient(circle at 50% 55%,#fff1c4,#f2c14e 45%,#b9772a);display:grid;place-items:center;text-align:center;color:#5a2a12;padding:20px}
+.adentro b{font-family:Caveat;font-size:clamp(30px,7vw,40px);line-height:1}
+.puerta{position:absolute;inset:5%;border-radius:999px 999px 4px 4px;background:linear-gradient(90deg,var(--red2),var(--red) 25%,var(--red) 75%,var(--red2));transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,.05,.3,1);border:none;padding:0;box-shadow:inset 0 0 0 5px #0002}
+.puerta:focus-visible{outline:4px solid var(--gold);outline-offset:8px}
+#entrada.abriendo .puerta{transform:rotateY(-108deg)}
+.puerta .pan{position:absolute;left:15%;right:15%;border:3px solid #0002;border-radius:8px}
+.puerta .p1{top:50%;height:19%}.puerta .p2{top:74%;height:19%}
+.puerta .corona{position:absolute;left:50%;top:13%;width:56%;transform:translateX(-50%)}
+.pomo{position:absolute;right:11%;top:58%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c2,var(--gold) 50%,#9a6a14)}
+.focos{position:absolute;inset:0;pointer-events:none}
+.foco{position:absolute;width:10px;height:15px;margin:-7px 0 0 -5px;border-radius:50% 50% 45% 45%;transform:rotate(var(--r));animation:tit 1.4s ease-in-out infinite;animation-delay:var(--d)}
+.foco::before{content:"";position:absolute;left:2px;right:2px;top:-4px;height:5px;background:#2a2a2a;border-radius:2px}
+@keyframes tit{50%{opacity:.35;box-shadow:none}}
+.arbol{position:absolute;bottom:2%;width:min(110px,22vw)}
+.arbol.izq{left:max(-16%,-80px)}.arbol.der{right:max(-16%,-80px)}
+.alfombra{position:relative;margin:10px auto 0;width:86%;padding:6px 0;background:repeating-linear-gradient(90deg,#8e1c2d 0 10px,#a8273b 10px 20px);border-radius:6px;color:#ffe3b0;font-family:Caveat;font-size:22px;text-align:center;box-shadow:0 6px 10px #0006}
+.pingu{position:absolute;bottom:4%;right:-2%;width:min(70px,15vw);transform:translateX(70%)}
+.suelo{position:absolute;left:-30%;right:-30%;bottom:0;height:24%;background:linear-gradient(#f4f8fa,#dfe9ee);border-radius:50% 50% 0 0/40% 40% 0 0;z-index:0}.casa{z-index:1}.toca{color:#2a4a3c!important}
+.toca{margin-top:22px;color:#fff;font-size:16px;animation:lat 1.6s ease-in-out infinite;position:relative;z-index:2}
+@keyframes lat{50%{opacity:.45}}
+
+/* ---------- CALENDARIO ---------- */
+header{padding:clamp(28px,5vw,52px) 16px 6px;text-align:center}
+header h2{font-family:Caveat;font-size:clamp(42px,7vw,62px);line-height:1;margin:0;color:var(--red)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h2{color:#ff8fa0}}
+:root[data-theme=dark] header h2{color:#ff8fa0}
+header .sub{margin:4px 0 12px;color:var(--soft)}
+.cuenta{display:inline-flex;gap:8px;align-items:baseline;background:var(--pine);color:#fff;padding:8px 18px;border-radius:999px}
+.cuenta b{font-size:24px;color:var(--gold)}
+.tabs{display:flex;gap:8px;justify-content:center;margin:20px 0 0;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--pine2);background:transparent}
+.tabs button[aria-pressed=true]{background:var(--pine2);color:#fff}
+.pila{max-width:1000px;margin:20px auto 0;padding:46px max(3vw,10px) 30px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:44px 16px}
+.g{position:relative;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px);border:none;padding:0;background:none;transition:transform .2s}
+.g .caja{position:absolute;left:0;right:0;bottom:0;top:22%;background:var(--pat);border-radius:4px 4px 6px 6px;box-shadow:inset -10px 0 0 #0000001c,0 8px 0 #0000001a}
+.g .caja::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;transform:translateX(-50%);background:var(--rb);box-shadow:inset 0 0 0 1px #0001}
+.g .caja::after{content:"";position:absolute;left:0;right:0;top:46%;height:14%;background:var(--rb);opacity:.0}
+.g.h .caja::after{opacity:1}
+.g .tapa{position:absolute;left:-5%;right:-5%;top:6%;height:20%;background:var(--pat);border-radius:5px;box-shadow:inset 0 -6px 0 #00000022,0 3px 4px #0002;transition:transform .6s cubic-bezier(.3,1.4,.5,1);z-index:2}
+.g .tapa::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:15.2%;transform:translateX(-50%);background:var(--rb)}
+.g .lazo{position:absolute;left:50%;bottom:78%;width:62%;max-width:70px;transform:translateX(-50%)}
+.g .num{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:calc(46px*var(--k));height:calc(46px*var(--k));border-radius:50%;background:#fff;color:var(--red2);display:grid;place-items:center;font-family:Caveat;font-weight:700;font-size:calc(32px*var(--k));line-height:1;box-shadow:0 2px 0 #0002;z-index:1}
+.g .fecha{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font-size:12px;color:var(--soft);white-space:nowrap}
+.g .luz{position:absolute;left:10%;right:10%;top:10%;height:30%;border-radius:50%;background:radial-gradient(#fff6c8,#f2c14e88 50%,transparent 70%);opacity:0;transition:opacity .6s .2s;z-index:0}
+.g.abierto .tapa{transform:translate(-18%,-160%) rotate(-24deg)}
+.g.abierto .luz{opacity:1}
+.g.cerrado{cursor:not-allowed}
+.g.cerrado .caja,.g.cerrado .tapa{filter:saturate(.45) brightness(.92)}
+.g.hoy{animation:menea 2.2s ease-in-out infinite}
+@keyframes menea{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}}
+.g:not(.cerrado):hover{transform:translateY(-6px)}
+.g:focus-visible{outline:4px solid var(--gold);outline-offset:6px;border-radius:6px}
+.piso{max-width:1000px;margin:0 auto;height:18px;border-radius:50%;background:radial-gradient(#0000001a,transparent 70%)}
+.nota-p{text-align:center;color:var(--soft);font-size:14px;margin:18px 16px 30px}
+#cartera{max-width:640px;margin:24px auto 50px;padding:0 16px;display:grid;gap:22px}
+.vacio{text-align:center;color:var(--soft)}
+.ticket{position:relative;display:grid;grid-template-columns:62px 1fr;background:#fff8ec;color:#3a2414;border-radius:14px;box-shadow:0 10px 24px #0002;overflow:hidden;
+-webkit-mask:radial-gradient(circle 11px at 62px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 62px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+mask:radial-gradient(circle 11px at 62px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 62px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .talon{background:var(--red);color:#fff;display:grid;place-items:center;border-right:3px dashed #fff8ec}
+.ticket .talon span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;font-weight:600;font-size:20px}
+.ticket .cuerpo{padding:18px 20px 16px;background:repeating-linear-gradient(-45deg,transparent 0 14px,#f28da014 14px 28px)}
+.ticket small{display:block;color:#8e1c2d;font-weight:600;font-size:13px}
+.ticket h4{font-family:Caveat;font-size:36px;line-height:1.05;margin:2px 0 6px;color:var(--pine)}
+.ticket p{margin:0 0 12px;font-size:15px}
+.ticket .pie{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:2px dotted #d8c49e;padding-top:8px;font-size:13px;color:#6d5a4f}
+.ticket .firma{font-family:Caveat;font-size:24px;color:var(--red)}
+#modal{position:fixed;inset:0;z-index:20;background:#0b1a14cc;display:none;place-items:center;padding:16px;overflow-y:auto}
+#modal.on{display:grid}
+.hoja{position:relative;width:min(560px,100%);background:var(--card);border-radius:20px;padding:clamp(22px,4vw,34px);box-shadow:0 30px 70px #0007;animation:sube .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes sube{from{transform:translateY(30px) scale(.95);opacity:0}}
+.cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:none;background:var(--line);font-size:22px}
+.dia{font-family:Caveat;color:var(--red);font-size:24px}
+.hoja h3{font-family:Caveat;font-size:clamp(34px,6vw,44px);line-height:1.05;margin:0 0 12px;text-wrap:balance;padding-right:30px}
+.hoja p{margin:0 0 12px}
+.hoja ul{padding-left:20px;margin:0 0 12px}.hoja li{margin:6px 0}
+.carta{font-family:Caveat;font-size:25px;line-height:1.35}
+.polaroid{background:#fff;padding:12px 12px 14px;box-shadow:0 8px 20px #0003;transform:rotate(-2deg);margin:8px auto 18px;width:min(300px,88%)}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.polaroid p{font-family:Caveat;color:#3a2414;font-size:23px;text-align:center;margin:8px 0 0;line-height:1.2}
+.opc{display:grid;gap:10px;margin:12px 0}
+.opc button{min-height:48px;border-radius:12px;border:2px solid var(--pine2);background:transparent;text-align:left;padding:8px 16px}
+.opc button:hover{background:var(--pine2);color:#fff}
+.resp{font-family:Caveat;font-size:28px;color:var(--red);min-height:1.2em}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pine2);color:#fff;text-decoration:none}
+.captura{text-align:center;font-size:13px;color:var(--soft);margin:10px 0 0}
+.pista{background:var(--pine);color:#fff;border-radius:16px;padding:20px;font-size:19px;text-align:center}
+.pista b{display:block;font-family:Caveat;font-size:40px;color:var(--gold)}
+.flor{display:block;width:170px;margin:0 auto 10px}
+footer{text-align:center;padding:10px 16px 40px;color:var(--soft);font-family:Caveat;font-size:24px}
+@media(max-width:600px){:root{--k:.7}.pila{gap:40px 10px}.ticket{grid-template-columns:46px 1fr}.ticket .talon span{font-size:16px}.ticket h4{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.snow,.foco,.toca,.g.hoy{animation:none}.snow{display:none}.puerta,.g .tapa{transition:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="nieve" aria-hidden="true"></div>
+
+<section id="entrada">
+ <div class="escena">
+  <div class="titulo"><h1>Para mi Pingüino</h1><p>Detrás de esta puerta hay 24 regalitos para ti</p></div>
+  <div class="casa">
+   <svg class="arbol izq" viewBox="0 0 100 150" aria-hidden="true"><use href="#arbolito"/></svg>
+   <svg class="arbol der" viewBox="0 0 100 150" aria-hidden="true"><use href="#arbolito"/></svg>
+   <div class="marco">
+    <div class="adentro"><b>Bienvenida, Katherine</b></div>
+    <button class="puerta" id="puerta" aria-label="Abrir la puerta">
+     <svg class="corona" viewBox="0 0 100 110" aria-hidden="true">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#163a2a" stroke-width="18"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#2d6a4f" stroke-width="10" stroke-dasharray="5 7"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#3c7d5e" stroke-width="4" stroke-dasharray="2 9"/>
+      <g fill="#ff3b55"><circle cx="21" cy="38" r="4"/><circle cx="25" cy="44" r="3"/><circle cx="80" cy="40" r="4"/><circle cx="76" cy="66" r="3.5"/><circle cx="30" cy="77" r="4"/><circle cx="56" cy="15" r="3.5"/></g>
+      <g fill="#f2c14e"><circle cx="40" cy="16" r="3"/><circle cx="84" cy="56" r="3"/><circle cx="18" cy="60" r="3"/></g>
+      <path d="M50 84 C36 72 26 78 30 88 C34 96 46 90 50 84Z M50 84 C64 72 74 78 70 88 C66 96 54 90 50 84Z" fill="#f28da0"/>
+      <path d="M48 86 L40 108 L46 104 L50 108 L50 88Z M52 86 L60 108 L54 104 L50 108 L50 88Z" fill="#e0738a"/>
+      <circle cx="50" cy="85" r="5" fill="#e0738a"/>
+     </svg>
+     <span class="pan p1"></span><span class="pan p2"></span><span class="pomo"></span>
+    </button>
+    <div class="focos" id="focos"></div>
+   </div>
+   <div class="alfombra">Bienvenida, Pingüino</div>
+   <svg class="pingu" viewBox="0 0 80 100" aria-hidden="true"><use href="#pinguino"/></svg>
+  </div>
+  <div class="toca">Toca la puerta para entrar</div>
+  <div class="suelo"></div>
+ </div>
+</section>
+
+<main id="app" hidden>
+ <header>
+  <h2>El Adviento de Pingüino</h2>
+  <p class="sub">Un regalito cada día, del 1 al 24 de diciembre</p>
+  <div class="cuenta" id="cuenta"></div>
+  <div class="tabs"><button id="tCal" aria-pressed="true">Regalitos</button><button id="tVal" aria-pressed="false">Mis vales</button></div>
+ </header>
+ <section id="vCal">
+  <div class="pila" id="pila"></div><div class="piso"></div>
+  <p class="nota-p">Cada día se puede abrir un regalito nuevo. Los de mañana… mañana.</p>
+ </section>
+ <section id="vVal" hidden><div id="cartera"></div></section>
+ <footer>Con amor, tu amorsito</footer>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="hoja" id="hoja"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="arbolito">
+   <rect x="44" y="126" width="12" height="20" fill="#6b3f22"/>
+   <path d="M50 8 L84 60 H64 L92 100 H70 L98 132 H2 L30 100 H8 L36 60 H16Z" fill="#1d4a35"/>
+   <path d="M50 8 L84 60 H64 L92 100 H70 L98 132 H50Z" fill="#163a2a"/>
+   <g fill="#f2c14e"><circle cx="40" cy="52" r="3"/><circle cx="62" cy="86" r="3"/><circle cx="30" cy="116" r="3"/><circle cx="76" cy="120" r="3"/></g>
+   <g fill="#ff3b55"><circle cx="56" cy="40" r="3"/><circle cx="34" cy="88" r="3"/><circle cx="54" cy="118" r="3"/></g>
+   <path d="M50 0 l3 7 7 1 -5 5 1 7 -6-3 -6 3 1-7 -5-5 7-1z" fill="#f2c14e"/>
+  </g>
+  <g id="pinguino">
+   <ellipse cx="40" cy="64" rx="26" ry="32" fill="#1e2a33"/>
+   <ellipse cx="40" cy="68" rx="17" ry="25" fill="#fff"/>
+   <circle cx="40" cy="34" r="20" fill="#1e2a33"/>
+   <ellipse cx="40" cy="38" rx="13" ry="11" fill="#fff"/>
+   <circle cx="34" cy="35" r="2.6" fill="#1e2a33"/><circle cx="46" cy="35" r="2.6" fill="#1e2a33"/>
+   <ellipse cx="31" cy="41" rx="3" ry="2" fill="#f28da0" opacity=".8"/><ellipse cx="49" cy="41" rx="3" ry="2" fill="#f28da0" opacity=".8"/>
+   <path d="M36 40 L44 40 L40 46Z" fill="#f2a33a"/>
+   <path d="M22 26 C24 8 50 2 62 14 L66 26Z" fill="#c22a40"/>
+   <rect x="18" y="22" width="40" height="8" rx="4" fill="#fff"/>
+   <circle cx="66" cy="14" r="5" fill="#fff"/>
+   <path d="M16 56 C6 64 8 78 14 80 Z M64 56 C74 64 72 78 66 80Z" fill="#1e2a33"/>
+   <ellipse cx="31" cy="96" rx="8" ry="3.5" fill="#f2a33a"/><ellipse cx="49" cy="96" rx="8" ry="3.5" fill="#f2a33a"/>
+   <path d="M20 52 Q40 60 60 52 L60 58 Q40 66 20 58Z" fill="#f28da0"/>
+  </g>
+  <g id="moño">
+   <path d="M50 34 C30 4 4 8 10 26 C14 38 36 38 50 34Z" fill="currentColor"/>
+   <path d="M50 34 C70 4 96 8 90 26 C86 38 64 38 50 34Z" fill="currentColor"/>
+   <path d="M50 34 C34 26 22 22 18 24" stroke="#0003" stroke-width="2" fill="none"/>
+   <path d="M50 34 C66 26 78 22 82 24" stroke="#0003" stroke-width="2" fill="none"/>
+   <ellipse cx="50" cy="34" rx="8" ry="7" fill="currentColor" stroke="#0002" stroke-width="2"/>
+  </g>
+ </defs>
+</svg>
+
+<script>
+{
+const AÑO=2026, FIRMA='Tu amorsito';
+const DIAS={
+1:{t:'nota',h:'Hola, Pingüino',x:'Bienvenida a tu calendario. Durante 24 días vas a tener un regalito esperándote aquí. Algunos son palabritas, otros son vales que me puedes cobrar cuando quieras (tómales captura, que son oficiales). Gracias por ser mi persona favorita. Empezamos.'},
+2:{t:'vale',h:'Un (1) Dorito',x:'Canjeable por un Dorito, sabor a elección de la portadora. No se aceptan reclamos por el tamaño del Dorito.'},
+3:{t:'cancion',h:'La primera que te dediqué',x:'2015. Éramos novios por primera vez y esta fue la primera canción que te dediqué. Todavía la pienso igual.',c:'Sabes – Reik',u:'https://www.youtube.com/results?search_query=Sabes+Reik'},
+4:{t:'lista',h:'Cuatro cosas que me encantan de ti',l:['Tu risa, sobre todo cuando no te la puedes aguantar.','Lo concentrada que te pones cuando estás tejiendo.','Que te quedes dormida en mi hombro como si fuera tu lugar.','Que pruebas todo lo que te doy a comer… y siempre te encanta.']},
+5:{t:'vale',h:'Ganas una discusión. Automáticamente.',x:'Presenta este vale en medio de cualquier discusión y la ganas al instante, tengas la razón o no. Uso único (bueno… negociable).'},
+6:{t:'flor',h:'Hoy te toca una flor',x:'Por aquí no te la puedo dar, así que te dibujé una rosadita. La de verdad viene mañana.'},
+7:{t:'vale',h:'Una flor de verdad',x:'Canjeable por una flor (o un ramito, si me porto bien), entregada en mano y con beso incluido.'},
+8:{t:'foto',h:'El día que lo lograste',x:'Qué orgulloso estoy de ti.',f:'img/foto1.jpg',p:'50% 42%'},
+9:{t:'vale',h:'Noche de película: tú eliges',x:'Película a tu elección, sin quejas ni “esa ya la vi”. Incluye palomitas y cobija.'},
+10:{t:'nota',h:'¿Te acuerdas?',x:'La primera vez que salimos cuando volvimos a conectar te acompañé a Sarah a comprarte un pantalón. No quedaba ni uno. Pero en el Uber, camino a tu casa, te quedaste dormida en mi hombro. Ese día no conseguiste el pantalón, pero yo sentí que había conseguido algo mucho mejor.'},
+11:{t:'vale',h:'Un ovillo de lana rosado',x:'Canjeable por un ovillo rosado (o del tono que tú quieras) para tu próximo proyecto de tejido.'},
+12:{t:'quiz',h:'Pregunta del día',q:'¿Quién quiere más a quién?',o:[['Yo a ti','Error. Soy yo. Pero me encanta que lo pienses.'],['Tú a mí','Correcto. Y por mucho.'],['Los dos igual','Muy diplomática, Pingüino. Te lo acepto.']]},
+13:{t:'vale',h:'Abrazo de un minuto completo',x:'Mínimo 60 segundos, sin soltar antes de tiempo. Acumulable: se puede cobrar varias veces al día.'},
+14:{t:'foto',h:'Mi lugar favorito',x:'Aquí, contigo, arropaditos.',f:'img/foto2.jpg',p:'50% 50%'},
+15:{t:'vale',h:'Una Habanero Bacon Jam de Gilligan’s',x:'La que te enseñé y más nunca soltaste. Canjeable cuando te dé el antojo.'},
+16:{t:'foto',h:'Una foto que me hace sonreír',x:'Tú, yo y este chiquito.',f:'img/foto3.jpg',p:'50% 55%'},
+17:{t:'vale',h:'Masaje de 15 minutos',x:'Espalda, pies o cabeza: tú decides. Sin mirar el reloj.'},
+18:{t:'vale',h:'Una ida al cine',x:'Tú eliges la película y el horario. Yo pongo las palomitas y el hombro, por si te da sueño.'},
+19:{t:'cancion',h:'Nuestra canción',x:'Esta ya es nuestra. Ponla alto.',c:'Reina Pepiada – Álvaro Díaz',u:'https://www.youtube.com/results?search_query=Reina+Pepiada+Alvaro+Diaz'},
+20:{t:'vale',h:'Paseo para ver luces de Navidad',x:'Una noche caminando juntos para ver las luces, con algo dulce por el camino.'},
+21:{t:'pista',h:'Pista 1 de tu regalo',x:'Tu regalo tiene dos partes. Una de ellas está viva.'},
+22:{t:'pista',h:'Pista 2 de tu regalo',x:'Vas a tener que cuidarla, y cada vez que florezca te vas a acordar de mí.'},
+23:{t:'pista',h:'Pista 3 de tu regalo',x:'La otra parte no se ve… pero se siente cada vez que te acercas.'},
+24:{t:'final',h:'Feliz Nochebuena, mi Pingüino',x:'Llegamos al último regalito. Gracias por abrir cada uno conmigo. Este año fue más bonito porque estuviste tú. Tu regalo de verdad te espera conmigo: una orquídea para que la cuides y un perfume para que me tengas cerquita.',v:'Un 2027 juntos',vx:'Válido los 365 días del año, renovable automáticamente.'}
+};
+const VALES=Object.entries(DIAS).flatMap(([d,o])=>o.t==='vale'?[[+d,o.h,o.x]]:o.t==='final'?[[+d,o.v,o.vx]]:[]);
+const preview=location.hash==='#vista-previa';
+const hoy=new Date();
+const abre=d=>preview||hoy>=new Date(AÑO,11,d);
+let vistas=[];try{vistas=JSON.parse(localStorage.getItem('adv-vistas')||'[]')}catch(e){}
+const guardar=()=>{try{localStorage.setItem('adv-vistas',JSON.stringify(vistas))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* regalos: tamaños y envolturas */
+const P={
+ rayaR:'repeating-linear-gradient(45deg,#c22a40 0 9px,#d8475b 9px 18px)',
+ bastón:'repeating-linear-gradient(-45deg,#fff 0 10px,#e23b52 10px 20px)',
+ puntosV:'radial-gradient(#9fd3b5 3px,transparent 3.6px) 0 0/16px 16px,#1f4d3a',
+ rosa:'radial-gradient(#fff 2.6px,transparent 3.2px) 0 0/14px 14px,#f28da0',
+ oro:'linear-gradient(135deg,#f7d77a,#e0a92e)',
+ kraft:'radial-gradient(#b35d3c 2px,transparent 2.6px) 0 0/12px 12px,#cf9e6a',
+ cuadros:'repeating-linear-gradient(0deg,#0000 0 10px,#ffffff30 10px 14px),repeating-linear-gradient(90deg,#0000 0 10px,#ffffff30 10px 14px),#2d6a4f',
+ rojo:'#b3263a',
+ pinkRaya:'repeating-linear-gradient(90deg,#ffd3dc 0 8px,#f7b6c4 8px 16px)',
+ estrellas:'radial-gradient(circle at 30% 30%,#f2c14e 2px,transparent 2.6px) 0 0/18px 18px,radial-gradient(circle at 70% 70%,#fff 1.6px,transparent 2.2px) 0 0/18px 18px,#163a2a'
+};
+const ENV=[['rayaR','#f2c14e'],['puntosV','#c22a40'],['rosa','#fff'],['oro','#c22a40'],['bastón','#1f4d3a'],['kraft','#c22a40'],['cuadros','#f2c14e'],['pinkRaya','#c22a40'],['estrellas','#f28da0'],['rojo','#fff'],['rosa','#1f4d3a'],['puntosV','#f2c14e']];
+const TAM=[[110,100],[130,140],[92,84],[150,118],[104,150],[124,96],[96,120],[140,132],[100,92],[118,160],[136,104],[94,128],[128,110],[108,96],[146,150],[98,112],[122,134],[112,88],[134,124],[96,104],[142,110],[106,140],[124,98],[170,176]];
+
+const ticket=(d,h,x)=>`<div class="ticket"><div class="talon"><span>VALE</span></div><div class="cuerpo">
+<small>Vale oficial para Katherine · Nº ${String(d).padStart(3,'0')} · Dic ${AÑO}</small><h4>${esc(h)}</h4><p>${esc(x)}</p>
+<div class="pie"><span>No caduca · Canjeable cuando tú quieras</span><span class="firma">${FIRMA}</span></div></div></div>`;
+
+const flor=`<svg class="flor" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 70 C58 100 62 120 60 148" stroke="#2d6a4f" stroke-width="5" fill="none"/><path d="M60 115 C40 100 28 108 26 118 C40 122 52 120 60 115Z" fill="#3c7d5e"/><path d="M60 100 C80 88 92 94 95 104 C80 108 68 106 60 100Z" fill="#3c7d5e"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="60" cy="38" rx="15" ry="24" fill="#f28da0" transform="rotate(${a} 60 58)"/>`).join('')}${[30,90,150,210,270,330].map(a=>`<ellipse cx="60" cy="44" rx="9" ry="15" fill="#ffc2cf" transform="rotate(${a} 60 58)"/>`).join('')}<circle cx="60" cy="58" r="10" fill="#f2c14e"/></svg>`;
+
+function cuerpo(d,o){
+ const top=`<div class="dia">${d} de diciembre</div><h3 id="mt">${esc(o.h)}</h3>`;
+ switch(o.t){
+  case'nota':return top+`<p class="carta">${esc(o.x)}</p>`;
+  case'vale':return `<div class="dia">${d} de diciembre</div><h3 id="mt">¡Te ganaste un vale!</h3>`+ticket(d,o.h,o.x)+`<p class="captura">Tómale captura para guardarlo. También lo tienes en “Mis vales”.</p>`;
+  case'cancion':return top+`<p class="carta">${esc(o.x)}</p><p><b>${esc(o.c)}</b></p><a class="btn" href="${o.u}" target="_blank" rel="noopener">Escucharla</a>`;
+  case'lista':return top+`<ul class="carta">${o.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+  case'flor':return top+flor+`<p class="carta" style="text-align:center">${esc(o.x)}</p>`;
+  case'foto':return top+`<div class="polaroid"><img src="${o.f}" alt="Foto de nosotros" style="object-position:${o.p}"><p>${esc(o.x)}</p></div>`;
+  case'quiz':return top+`<p class="carta">${esc(o.q)}</p><div class="opc">${o.o.map((p,i)=>`<button data-r="${i}">${esc(p[0])}</button>`).join('')}</div><div class="resp" id="resp" aria-live="polite"></div>`;
+  case'pista':return top+`<div class="pista"><b>Pista</b>${esc(o.x)}</div><p class="captura">${24-d===1?'Mañana lo descubres.':`Faltan ${24-d} días para descubrirlo.`}</p>`;
+  case'final':return top+`<p class="carta">${esc(o.x)}</p>`+ticket(d,o.v,o.vx)+`<p class="captura">Este también va a tu colección de vales.</p>`;
+ }
+}
+
+const pila=document.getElementById('pila');
+function pintar(){
+ pila.innerHTML=Array.from({length:24},(_,i)=>{
+  const d=i+1,[w,h]=TAM[i],[pat,rb]=d===24?['rojo','#f2c14e']:ENV[i%ENV.length];
+  const ok=abre(d),visto=vistas.includes(d),esHoy=!preview&&hoy.getFullYear()===AÑO&&hoy.getMonth()===11&&hoy.getDate()===d;
+  const cls=['g',ok?'':'cerrado',visto?'abierto':'',esHoy&&!visto?'hoy':'',i%3===1?'h':''].join(' ');
+  return `<button class="${cls}" data-d="${d}" style="--w:${w};--h:${h};--pat:${P[pat]};--rb:${rb}" aria-label="Regalo del día ${d}${ok?'':', se abre el '+d+' de diciembre'}">
+  <span class="luz"></span><span class="caja"></span>
+  <span class="tapa"><svg class="lazo" viewBox="0 0 100 44" style="color:${rb}"><use href="#moño"/></svg></span>
+  <span class="num">${d}</span>${ok?'':`<span class="fecha">${d} dic</span>`}</button>`}).join('');
+ const disp=VALES.filter(v=>abre(v[0]));
+ document.getElementById('cartera').innerHTML=disp.length?disp.map(v=>ticket(...v)).join(''):'<p class="vacio">Todavía no tienes vales. Pronto…</p>';
+ const f=Math.ceil((new Date(AÑO,11,25)-hoy)/864e5);
+ document.getElementById('cuenta').innerHTML=f>0?`Faltan <b>${f}</b> ${f===1?'día':'días'} para Navidad`:'<b>¡Feliz Navidad, Pingüino!</b>';
+}
+
+const modal=document.getElementById('modal'),hoja=document.getElementById('hoja');
+let ultimo=null;
+function abrir(d){
+ const o=DIAS[d];ultimo=document.activeElement;
+ const nuevo=!vistas.includes(d);
+ if(nuevo){vistas.push(d);guardar();const b=pila.querySelector(`[data-d="${d}"]`);b.classList.add('abierto');b.classList.remove('hoy')}
+ setTimeout(()=>{
+  hoja.innerHTML=`<button class="cerrar" aria-label="Cerrar">×</button>`+cuerpo(d,o);
+  modal.classList.add('on');hoja.querySelector('.cerrar').focus();
+  hoja.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('resp').textContent=o.o[b.dataset.r][1]}));
+ },nuevo?650:0);
+}
+function cerrar(){modal.classList.remove('on');pintar();const b=ultimo&&pila.querySelector(`[data-d="${ultimo.dataset?.d}"]`);b&&b.focus()}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.cerrar'))cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))cerrar()});
+pila.addEventListener('click',e=>{
+ const b=e.target.closest('.g');if(!b)return;const d=+b.dataset.d;
+ if(abre(d))abrir(d);else b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});
+});
+
+const tC=document.getElementById('tCal'),tV=document.getElementById('tVal');
+function tab(c){tC.setAttribute('aria-pressed',c);tV.setAttribute('aria-pressed',!c);document.getElementById('vCal').hidden=!c;document.getElementById('vVal').hidden=c}
+tC.addEventListener('click',()=>tab(true));tV.addEventListener('click',()=>tab(false));
+
+/* luces alrededor de la puerta */
+const COL=['#ff3b55','#f2c14e','#4fd18b','#5ab8ff','#ff8fd0'];
+const pts=[];const R=50,H=166.7,N=34;
+const largo=(H-R)*2+Math.PI*R;
+for(let i=0;i<N;i++){
+ let s=(i+.5)/N*largo,x,y,r;
+ if(s<H-R){x=-3;y=H-s;r=180}
+ else if(s<H-R+Math.PI*R){const a=Math.PI+(s-(H-R))/R;x=50+(R+3)*Math.cos(a);y=R+(R+3)*Math.sin(a);r=a*180/Math.PI}
+ else{const t=s-(H-R)-Math.PI*R;x=103;y=R+t;r=0}
+ pts.push(`<i class="foco" style="left:${x}%;top:${y/H*100}%;--r:${r-90}deg;--d:${(i%5)*-.28}s;background:${COL[i%5]};box-shadow:0 0 10px 3px ${COL[i%5]}aa"></i>`);
+}
+document.getElementById('focos').innerHTML=pts.join('');
+
+const ent=document.getElementById('entrada'),app=document.getElementById('app');
+document.getElementById('puerta').addEventListener('click',()=>{
+ ent.classList.add('abriendo');app.hidden=false;
+ setTimeout(()=>ent.classList.add('ida'),600);
+ setTimeout(()=>ent.remove(),2000);
+});
+
+document.getElementById('nieve').innerHTML=Array.from({length:36},()=>{const s=3+Math.random()*6;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;opacity:${.4+Math.random()*.5}"></i>`}).join('');
+
+pintar();
+}
+</script>
+</body>
+</html>
